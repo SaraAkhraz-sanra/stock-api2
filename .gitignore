@@ -1,0 +1,10 @@
+# Les variables d'environnement (Sécurité )
+.env
+
+# Les fichiers cache de Python
+__pycache__/
+*.pyc
+
+# Fichiers de configuration des éditeurs
+.vscode/
+.idea/

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Oral &amp; Tutoriel Shells - API Gestion de Stock</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090d16;
+            color: #f1f5f9;
+        }
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="antialiased min-height-screen pb-12">
+
+    <!-- Header Section -->
+    <header class="border-b border-slate-800 bg-slate-950/60 backdrop-blur sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-lg shadow-indigo-600/30">
+                    <i class="fa-solid fa-microphone-lines text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+                        COMPAGNON DE SOUTENANCE ORALE
+                    </h1>
+                    <p class="text-xs text-indigo-400 font-semibold tracking-wider uppercase">
+                        Sujet : API Gestion Stock &amp; Oracle 21c (Sara Akhraz)
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs bg-slate-900 border border-slate-800 px-4 py-2 rounded-xl text-slate-400">
+                <span class="inline-block w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                Référence PowerPoint : Presentation_API_Gestion_Stock.pptx
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6 mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Panel: The Shells Section (Critical Addition requested by user) -->
+        <aside class="lg:col-span-5 space-y-6">
+            <div class="bg-gradient-to-br from-indigo-950/40 to-slate-950 border border-indigo-500/20 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl"></div>
+                
+                <h2 class="text-xl font-bold text-indigo-300 flex items-center gap-2 mb-3">
+                    <i class="fa-solid fa-terminal text-indigo-400"></i>
+                    LE GUIDE DES SHELLS (TERMINAUX)
+                </h2>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                    Voici l'explication des terminaux ou <strong>"Shells"</strong> requis par votre encadrante. Vous devez savoir à quoi ils servent et comment les exécuter en direct le jour J.
+                </p>
+
+                <!-- Shell Card 1 -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 mb-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-bold bg-indigo-500/10 text-indigo-400 px-2.5 py-1 rounded-full uppercase tracking-wide">Shell #1</span>
+                        <span class="text-xs text-slate-500">FastAPI Web Server</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-200 mb-2">Serveur Backend (Uvicorn)</h3>
+                    <p class="text-xs text-slate-400 mb-3">Sert à démarrer votre API FastAPI localement pour qu'elle puisse écouter et traiter les requêtes HTTP.</p>
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/80 code-font text-xs text-indigo-300 flex items-center justify-between">
+                        <span>uvicorn main:app --reload</span>
+                        <i class="fa-regular fa-copy cursor-pointer hover:text-white" onclick="document.execCommand('copy')"></i>
+                    </div>
+                    <p class="text-xs italic text-slate-500 mt-2">
+                        💡 <strong>Darija :</strong> "هادا التيرمينال فاش كانديروا uvicorn، كايشعل السيرفر وكايعطينا Lien بحال http://127.0.0.1:8000/docs باش نجربوا الـ API."
+                    </p>
+                </div>
+
+                <!-- Shell Card 2 -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 mb-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-bold bg-amber-500/10 text-amber-400 px-2.5 py-1 rounded-full uppercase tracking-wide">Shell #2</span>
+                        <span class="text-xs text-slate-500">Database Seeder</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-200 mb-2">Peuplement de Données (Seed)</h3>
+                    <p class="text-xs text-slate-400 mb-3">Exécute le script Python pour vider les anciennes tables, recréer les structures et peupler Oracle de 100 produits.</p>
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/80 code-font text-xs text-amber-300 flex items-center justify-between">
+                        <span>python seed.py</span>
+                        <i class="fa-regular fa-copy cursor-pointer hover:text-white" onclick="document.execCommand('copy')"></i>
+                    </div>
+                    <p class="text-xs italic text-slate-500 mt-2">
+                        💡 <strong>Darija :</strong> "فاش كانكتبوا هاد الأمر فـ التيرمينال، كايتكونيكطا مع أوراكل، كايطيح الطوابل القدام، وكايعمّر 100 برودوي بـ Faker فـ ثواني."
+                    </p>
+                </div>
+
+                <!-- Shell Card 3 -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-bold bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-full uppercase tracking-wide">Shell #3</span>
+                        <span class="text-xs text-slate-500">Oracle Database Client</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-200 mb-2">Console Client Oracle (SQL*Plus)</h3>
+                    <p class="text-xs text-slate-400 mb-3">La console en ligne de commande officielle d'Oracle pour vérifier la présence physique des données et exécuter du SQL brut.</p>
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/80 code-font text-xs text-emerald-300 flex flex-col gap-1">
+                        <span class="text-sky-400"># Connexion en SYSDBA :</span>
+                        <span>sqlplus sys/sanra123@localhost/XE as sysdba</span>
+                        <span class="text-sky-400 mt-2"># Requête test :</span>
+                        <span>SELECT COUNT(*) FROM products;</span>
+                    </div>
+                    <p class="text-xs italic text-slate-500 mt-2">
+                        💡 <strong>Darija :</strong> "هادا هو الشيل د أوراكل نيشان. كاندخلوا ليه بـ المود SYSDBA باش نوريوا للـ Encadrante باللي البيانات كاينين بصّح فـ السيرفر د Oracle 21c."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Summary Table of HTTP Methods -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6">
+                <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-server mr-2 text-indigo-400"></i>
+                    Méthodes HTTP de l'API
+                </h3>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between items-center bg-slate-900 p-2.5 rounded-lg">
+                        <span class="font-bold text-emerald-400">GET</span>
+                        <span class="text-slate-400">Affichage de l'inventaire et des produits</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-slate-900 p-2.5 rounded-lg">
+                        <span class="font-bold text-sky-400">POST</span>
+                        <span class="text-slate-400">Création (Produits, Stocks liés)</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-slate-900 p-2.5 rounded-lg">
+                        <span class="font-bold text-amber-400">PUT</span>
+                        <span class="text-slate-400">Modification sécurisée par product_id</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-slate-900 p-2.5 rounded-lg">
+                        <span class="font-bold text-rose-500">DELETE</span>
+                        <span class="text-slate-400">Suppression physique (avec cascade)</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Panel: Slide by Slide Presentation Script -->
+        <main class="lg:col-span-7 space-y-8">
+            
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6">
+                <h2 class="text-2xl font-extrabold text-white flex items-center gap-3">
+                    <i class="fa-solid fa-volume-high text-indigo-500 animate-pulse"></i>
+                    SCRIPT ORAL : SLIDE PAR SLIDE
+                </h2>
+                <p class="text-slate-400 text-sm mt-1">
+                    Suivez précisément ce canevas lors de votre présentation orale. Répétez-le pour parler avec fluidité et assurance !
+                </p>
+            </div>
+
+            <!-- Slide 1 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 1 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Projet Technique</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Introduction &amp; Présentation Générale</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Bonjour Madame, je vous présente aujourd'hui mon projet de fin d'année portant sur une API REST complète de Gestion de Stock. Ce projet s'appuie sur un environnement robuste combinant le framework performant FastAPI en Python et le moteur de base de données Oracle 21c Express Edition. L'objectif est d'assurer une gestion propre, unifiée et modulaire des produits."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            هنا غاترحبي بالـ Encadrante وتقديم عام للبروجي: خدمتي بـ FastAPI حيت خفيف وسريع، وربطتيه مع Oracle 21c اللي معروفة بالقوة ديالها فـ السيستيم د الشركات الكبار.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-500">
+                    ⚠️ <strong>Piège :</strong> Ne perdez pas de temps sur cette slide, passez rapidement au contexte après l'introduction.
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 2 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Contexte &amp; Objectif</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Contexte et Problématique Métier</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Dans le cadre de l'automatisation des stocks, la problématique majeure est d'éviter les ruptures ou les incohérences de données. Notre API répond à ce besoin en offrant un cycle CRUD complet pour les produits, la mise à jour des magasins et une base de données d'évaluation remplie avec 100 produits réalistes."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            هضري على المشكل د السوق: الضياع د الـ Stock كايعني ضياع الفلوس. الـ API ديالك كاتحل هاد المشكل بـ تتبع دقيق وحقيقي للسلعة، وفيه 100 برودوي حقيقي للتجريب.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 3 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Architecture globale</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Architecture Multi-Couches</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Pour garantir la maintenabilité de l'application, nous avons adopté une architecture propre en couches. Le Client effectue des requêtes HTTP reçues par FastAPI dans `main.py`. La logique métier est déléguée à `crud.py`, qui interagit avec l'ORM SQLAlchemy dans `models.py`. Enfin, le driver officiel `oracledb` se charge de transmettre les requêtes SQL physiques à Oracle."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            هادي أهم نقطة تبيّني فيها الـ Architecture: شرحي ليها كفاش الكود مقسم لـ طبقات مستقلة باش يلا خسر شي جزء ما يخسرش البروجي كامل. الـ Client كايطلب، FastAPI كايصيفط لـ CRUD، وSQLAlchemy كايترجم لـ Oracle.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-500">
+                    💡 <strong>Conseil :</strong> Montrez l'image de la slide 3 avec votre doigt pour illustrer le flux de données.
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 4 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Connexion à la base</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Configuration de la Connexion Oracle</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Dans `database.py`, nous configurons l'URL de connexion en utilisant le mode d'administration `SYSDBA` exigé pour se connecter au schéma `sys` d'Oracle Express Edition. Nous utilisons également un générateur `get_db()` pour garantir que chaque session de base de données est ouverte puis refermée proprement afin de préserver les performances du serveur Oracle."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            هنا تبيّني باللي راكي فاهمة الـ Connection: كاندخلوا بـ SYSDBA حيت هو الآدمين د أوراكل. والـ Fonction د `get_db` كايحل الباب د الكونيكسيون ويسدّو باش السيرفر ما يتقالش.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 5 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Modelisation</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Modélisation Relationnelle des Données</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Notre modèle de données est simple mais très rigoureux. Nous avons deux entités principales : `products` et `stock`. La relation est de un à plusieurs ($1 \to N$). Pour assurer l'intégrité référentielle, la clé étrangère possède la propriété `ON DELETE CASCADE`. Ainsi, la suppression d'un produit entraîne automatiquement le nettoyage de ses lignes de stock."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            هضري على الـ CASCADE: العلاقة بين المنتوج والسطوك ديالو هي ($1 \to N$). يلا مسحنا شي برودوي، السطوك ديالو كايتمسح أوتوماتيكياً بلا ما يبقى شايط فـ لاباز بلا فايدة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 6 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Code Source (models.py)</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Déclaration ORM avec SQLAlchemy</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Dans `models.py`, nous transcrivons ces tables physiques sous forme de classes Python en utilisant l'ORM SQLAlchemy. Vous remarquerez que pour l'ID de chaque table, nous déclarons explicitement l'objet `Sequence` lié à Oracle, garantissant ainsi l'auto-incrémentation native."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            شرحي كيفاش ترجمتي الطوابل لـ كود بايثون بـ SQLAlchemy. وأهم حاجة هي الـ `Sequence` اللي زدنا باش أوراكل يدير الحساب د الـ IDs بوحدو بلا مشاكل.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 7 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Choix d'Architecture</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Les Séquences Natives d'Oracle</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Un choix fort d'architecture de ce projet est l'utilisation des séquences d'Oracle créées en SQL brut (`CREATE SEQUENCE`). Contrairement aux bases légères comme SQLite, Oracle exige un objet séquence dédié pour générer de manière unique et centralisée les clés primaires, ce qui évite les conflits d'ORM en production."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            هادا هو السلاح التقني ديالك! شرحي ليها بلي أوراكل ماشي بحال سيكولايت، كايحتاج `Sequence` صحيحة ومكتوبة بـ SQL نقي باش نضمنو بلي الـ IDs غادين متبعين ومكاينش بلوكاج فـ لاباز.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-500">
+                    🔥 <strong>Important :</strong> C'est la slide préférée de l'encadrant car elle prouve votre compréhension d'Oracle !
+                </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 8 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Validation des données</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Validation des types avec Pydantic</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Pour interdire l'insertion de mauvaises valeurs, nous utilisons les schémas Pydantic dans `schemas_stock.py`. Nous séparons les types de requêtes entrants de ceux renvoyés. Par exemple, le prix d'un produit doit être strictement supérieur à zéro, et les quantités en stock doivent être positives ou nulles."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            هنا كاتهضري على السيكوريتي والـ Validation: بفضل Pydantic، مكاينش شي واحد يقدر يدخل ثمن صغر من 0 ولا سطوك سالب. هادشي كايتفلتر فـ السيرفر قبل ما يوصل لـ Oracle.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 9 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Architecture REST</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Les Endpoints REST de l'API</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Voici le récapitulatif de nos endpoints. Notre API implémente les verbes REST standards. Nous avons la gestion complète des produits avec GET, POST, PUT et DELETE, l'ajout dynamique des stocks liés par `product_id`, ainsi qu'un endpoint spécialisé d'exportation Excel."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            هنا كاتوريها الطابلو د الـ Endpoints اللي صاوبتي فـ Canva بـ الألوان. كايوضح كاع الـ خيارات اللي عند المستعمل باش يتحكم فـ السلعة والسطوك.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 10 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Code Source (main.py)</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Exemple Technique : Routage FastAPI</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "À titre d'illustration de notre code source, voici la déclaration de la route d'ajout de produit dans `main.py`. Nous utilisons les décorateurs FastAPI pour typer le retour avec `response_model`, injectons la session Oracle via la dépendance `get_db()` et déléguons la logique métier au CRUD."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            كاتعطيها مثال من الكود فـ `main.py` باش توريها باللي راكي كاتكتبي كود نقي، منظم، وكايعزل بين الـ Route والخدمة د الـ Database.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 11 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Fonctionnalité Clé (Excel)</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Exportation Excel en Streaming Réseau</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "L'exportation Excel est conçue pour optimiser les performances. Au lieu d'écrire le fichier sur le disque dur du serveur, nous générons le flux d'octets directement dans la mémoire vive à l'aide de `io.BytesIO`. Puis, nous réalignons le curseur à zéro avec `output.seek(0)` avant d'envoyer le fichier sous forme de `StreamingResponse` pour un téléchargement instantané."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            هادي فكرة ذكية بزاف! قولي ليها بلي باش السيرفر ما يتعمرش بالملفات الزايدين، الفايل د Excel كايتكريا فـ الرام (RAM) وكايتحمل ديريكت فـ التيليفون ولا لابتوب د المستعمل بـ `StreamingResponse`.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 12 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Peuplement (seed.py)</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Peuplement Automatisé avec Faker</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Pour tester la charge et la robustesse de l'API avec Oracle, nous avons créé le script `seed.py`. Il utilise la bibliothèque `Faker` pour générer automatiquement 100 produits réalistes. Nous utilisons l'instruction `db.flush()` pour récupérer l'ID généré par la séquence Oracle avant de lier sa quantité de stock dans la même transaction."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            هنا كاتهضري على الـ `seed.py`: شرحي ليها بلي بفضل `db.flush()` كاتجيب الـ ID من السيكوانس د أوراكل قبل ما تكمل الـ Transaction، باش تقدر تربط بيه السطوك فـ البلاصة وبلا مشاكل.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13 -->
+            <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-indigo-600/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full">Slide 13 / 13</span>
+                    <span class="text-xs text-slate-500">Titre : Conclusion</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100 mb-2">Conclusion et Perspectives</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-indigo-950/20 border border-indigo-900/40 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment"></i> Discours Oral (Français)
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "En conclusion, ce projet m'a permis d'intégrer une API REST moderne avec un moteur SQL puissant comme Oracle 21c. Comme perspectives, nous prévoyons d'implémenter un module d'authentification des utilisateurs (OAuth2) et un tableau de bord analytique pour surveiller l'état de l'inventaire en temps réel. Merci pour votre écoute."
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explication en Darija
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            الخاتمة: شكري الـ Encadrante ديالك، وقولي ليها بلي كـ تطوير للـ بروجي مستقبلاً، غادي تزيدوا الـ سيكوريتي د الكونيكسيون بـ الـ Token وحساب د الـ مبيعات.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
