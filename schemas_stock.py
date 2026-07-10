@@ -1,4 +1,3 @@
-# schemas_stock.py
 from pydantic import BaseModel, Field
 
 # Schémas de validation pour les données d'inventaire (Stock)

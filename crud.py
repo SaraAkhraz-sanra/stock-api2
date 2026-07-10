@@ -1,4 +1,3 @@
-# crud.py
 import random
 from sqlalchemy.orm import Session
 from sqlalchemy import text
