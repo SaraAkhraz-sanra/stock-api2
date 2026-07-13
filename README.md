@@ -4,7 +4,7 @@ API backend professionnelle construite avec **FastAPI**, **SQLAlchemy** et conne
 
 ---
 
-## 🚀 Fonctionnalités Clés
+##  Fonctionnalités Clés
 *   **Gestion CRUD complète** des produits et de l'allocation des stocks.
 *   **Moteur d'alertes en temps réel** (`GET /alertes`) filtrable par magasin.
 *   **Robustesse applicative** : Contrôle strict et blocage automatique des entrées invalides (quantités négatives) dans la couche CRUD avec renvoi de codes d'erreur HTTP adéquats (400 Bad Request).
@@ -13,7 +13,7 @@ API backend professionnelle construite avec **FastAPI**, **SQLAlchemy** et conne
 
 ---
 
-## 🛠️ Installation et Configuration
+## Installation et Configuration
 
 Suivez ces étapes pour installer et lancer le projet localement.
 
