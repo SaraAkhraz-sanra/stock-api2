@@ -1,40 +1,51 @@
 from pydantic import BaseModel, Field
 
-# Schémas de validation pour les données d'inventaire (Stock)
+# =================================================================
+# SCHÉMAS DE VALIDATION POUR LES STOCKS (INVENTAIRE)
+# =================================================================
 
 class StockUpdate(BaseModel):
-    # Validation pour s'assurer que la quantité en stock reste supérieure ou égale à zéro
-    quantite: int = Field(ge=0, description="La quantité ne peut pas être négative")
-    # Nom de l'entrepôt physique par défaut
+    """
+    Schéma utilisé pour l'allocation ou la mise à jour d'un stock.
+    """
+    quantite: int = Field(ge=0, description="La quantité en stock doit être supérieure ou égale à zéro")
     magasin: str = "Principal"
 
 class StockResponse(BaseModel):
-    # Attributs renvoyés lors de l'affichage d'un enregistrement de stock
+    """
+    Schéma de retour complet représentant l'état d'un stock.
+    """
     id: int
     product_id: int
     quantite: int
     magasin: str
+    seuil_alerte: int  # Intégration du seuil d'alerte pour l'affichage complet
 
-    # Configuration Pydantic v2 pour la sérialisation automatique depuis l'ORM SQLAlchemy
     model_config = {"from_attributes": True}
 
 
-# Schémas de validation pour les données de produits (Products)
+# =================================================================
+# SCHÉMAS DE VALIDATION POUR LES PRODUITS (PRODUCTS)
+# =================================================================
 
 class ProductBase(BaseModel):
-    # Propriétés communes de base pour la gestion des produits
+    """
+    Propriétés communes de base pour la gestion des produits.
+    """
     name: str
-    # Validation stricte du prix pour rejeter les valeurs négatives ou nulles
-    price: float = Field(gt=0, description="Le prix doit être strictement supérieur à 0")
+    price: float = Field(gt=0, description="Le prix du produit doit être strictement supérieur à 0 DH")
 
 class ProductCreate(ProductBase):
-    # Schéma utilisé pour l'insertion de nouveaux produits (hérite des champs de base)
+    """
+    Schéma utilisé pour la création d'un produit (hérite des champs de base).
+    """
     pass
 
 class ProductResponse(ProductBase):
-    # Schéma final retourné par l'API contenant l'ID généré et la liste des stocks associés
+    """
+    Schéma de retour final pour un produit avec l'historique de ses stocks liés.
+    """
     id: int
     stocks: list[StockResponse] = []
 
-    # Configuration requise pour mapper les données de l'ORM vers le format JSON de sortie
     model_config = {"from_attributes": True}

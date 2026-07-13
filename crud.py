@@ -1,23 +1,29 @@
-import random
 from sqlalchemy.orm import Session
 from sqlalchemy import text
+from fastapi import HTTPException
 import models
 import schemas_stock
 
-#  FONCTIONS POUR LES PRODUITS (PRODUCTS)
+# =================================================================
+# FONCTIONS POUR LES PRODUITS (PRODUCTS)
+# =================================================================
 
-# Récupérer un produit spécifique dans Oracle en utilisant son ID unique
 def get_product(db: Session, product_id: int):
-    print(f"CRUD: Fetching product with ID {product_id} from database")
+    """
+    Récupérer un produit spécifique dans Oracle via son ID unique.
+    """
     return db.query(models.Product).filter(models.Product.id == product_id).first()
 
-# Récupérer la liste complète des produits avec un système de pagination (skip, limit)
 def get_products(db: Session, skip: int = 0, limit: int = 100):
-    print(f"CRUD: Fetching products list (skip={skip}, limit={limit})")
+    """
+    Récupérer la liste complète des produits avec pagination.
+    """
     return db.query(models.Product).offset(skip).limit(limit).all()
 
-# Créer et insérer un nouveau produit dans la table Oracle
 def create_product(db: Session, product: schemas_stock.ProductCreate):
+    """
+    Créer et insérer un nouveau produit avec une séquence Oracle native.
+    """
     new_id = db.execute(text("SELECT product_id_seq.NEXTVAL FROM dual")).scalar()
     db_product = models.Product(id=new_id, name=product.name, price=product.price)
     db.add(db_product)
@@ -25,46 +31,52 @@ def create_product(db: Session, product: schemas_stock.ProductCreate):
     db.refresh(db_product)
     return db_product
 
-# Modifier les informations (nom et prix) d'un produit existant via son ID
 def update_product(db: Session, product_id: int, product_data: schemas_stock.ProductCreate):
-    print(f"CRUD: Modifying product data for ID {product_id}")
+    """
+    Modifier les informations d'un produit existant via son ID.
+    """
     db_product = db.query(models.Product).filter(models.Product.id == product_id).first()
-    
-    # Si le produit existe, on met à jour ses attributs et on sauvegarde
     if db_product:
         db_product.name = product_data.name
         db_product.price = product_data.price
         db.commit()
         db.refresh(db_product)
-        print("CRUD: Product changes saved and refreshed successfully")
         return db_product
     return None
 
-# Supprimer définitivement un produit de la base de données Oracle
 def delete_product(db: Session, product_id: int):
-    print(f"CRUD: Attempting to delete product with ID {product_id}")
+    """
+    Supprimer définitivement un produit de la base de données Oracle.
+    """
     db_product = db.query(models.Product).filter(models.Product.id == product_id).first()
-    
-    # Si le produit est trouvé, il est supprimé de la session puis validé en base
     if db_product:
-        db.delete(db_product)
+        db.delete(db_product)  # Correction de la syntaxe de suppression SQLAlchemy
         db.commit()
-        print("CRUD: Product deleted from Oracle successfully")
         return True
     return False
 
-#  FONCTIONS POUR LE STOCK
 
-# Récupérer l'état global de l'inventaire (quantités et magasins associés)
+# =================================================================
+# FONCTIONS POUR LE STOCK & MOTEUR D'ALERTES
+# =================================================================
+
 def get_stocks(db: Session, skip: int = 0, limit: int = 100):
-    print(f"CRUD: Fetching stock logs (skip={skip}, limit={limit})")
+    """
+    Récupérer l'état global de l'inventaire.
+    """
     return db.query(models.Stock).offset(skip).limit(limit).all()
 
-# Créer et associer une quantité de stock à un produit cible
 def create_stock(db: Session, product_id: int, stock_data: schemas_stock.StockUpdate):
-    print(f"CRUD: Creating new stock record for product ID {product_id}")
+    """
+    Créer ou associer une quantité de stock à un produit avec contrôle de robustesse.
+    """
+    # ROBUSTESSE : Blocage strict des quantités négatives
+    if stock_data.quantite < 0:
+        raise HTTPException(
+            status_code=400, 
+            detail="La quantité en stock ne peut pas être négative !"
+        )
     
-    # Instanciation du modèle Stock relié de manière logique à l'ID du produit
     db_stock = models.Stock(
         product_id=product_id, 
         quantite=stock_data.quantite, 
@@ -73,5 +85,18 @@ def create_stock(db: Session, product_id: int, stock_data: schemas_stock.StockUp
     db.add(db_stock)
     db.commit()
     db.refresh(db_stock)
-    print("CRUD: Stock record initialized and saved successfully")
     return db_stock
+
+def get_stocks_en_alerte(db: Session, magasin: str = None):
+    """
+    Moteur d'alertes : Filtre et extrait les stocks dont la quantité 
+    est inférieure ou égale au seuil critique paramétré.
+    """
+    # Comparaison dynamique entre la quantité actuelle et le seuil d'alerte
+    query = db.query(models.Stock).filter(models.Stock.quantite <= models.Stock.seuil_alerte)
+    
+    # Application du filtre optionnel par magasin
+    if magasin is not None:
+        query = query.filter(models.Stock.magasin == magasin)
+        
+    return query.all()
