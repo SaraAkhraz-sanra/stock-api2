@@ -4,9 +4,7 @@ from fastapi import HTTPException
 import models
 import schemas_stock
 
-# =================================================================
 # FONCTIONS POUR LES PRODUITS (PRODUCTS)
-# =================================================================
 
 def get_product(db: Session, product_id: int):
     """
@@ -56,9 +54,7 @@ def delete_product(db: Session, product_id: int):
     return False
 
 
-# =================================================================
 # FONCTIONS POUR LE STOCK & MOTEUR D'ALERTES
-# =================================================================
 
 def get_stocks(db: Session, skip: int = 0, limit: int = 100):
     """

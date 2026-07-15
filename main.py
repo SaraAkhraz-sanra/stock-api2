@@ -26,7 +26,7 @@ def read_root():
           status_code=status.HTTP_201_CREATED, tags=["Gestion des Produits"], summary="Ajouter un nouveau produit")
 def add_product(product: schemas_stock.ProductCreate, db: Session = Depends(get_db)):
     return crud.create_product(db=db, product=product)
-
+#fffffffffff
 # Route GET : Lister tous les produits
 @app.get("/products/", response_model=list[schemas_stock.ProductResponse], tags=["Gestion des Produits"], summary="Lister tous les produits")
 def read_products(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):

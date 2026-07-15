@@ -1,8 +1,7 @@
 from pydantic import BaseModel, Field
 
-# =================================================================
 # SCHÉMAS DE VALIDATION POUR LES STOCKS (INVENTAIRE)
-# =================================================================
+
 
 class StockUpdate(BaseModel):
     """
@@ -24,9 +23,8 @@ class StockResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
-# =================================================================
+
 # SCHÉMAS DE VALIDATION POUR LES PRODUITS (PRODUCTS)
-# =================================================================
 
 class ProductBase(BaseModel):
     """
